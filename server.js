@@ -50,13 +50,13 @@ app.use(cors(corsOptions));
 // ! this is for web hook testing once get response would solve.
 app.post("/webhook", weblogger, edvironWebhook)
 
-app.use("/api/trustee", trusteeAuthRouter)
-app.use("/api/order", orderRouter)
+app.use("/trustee", trusteeAuthRouter)
+app.use("/order", orderRouter)
 
 
 // TODO student- FUTURE Scaling
-app.use("/api/student", studentAuthRouter)
-app.get("/api/school/:id", getSchool);
+app.use("/student", studentAuthRouter)
+app.get("/school/:id", getSchool);
 
 app.get("/", (req, res) => res.status(200).json({ message: "Hello ecolePay BE Server" }))
 
